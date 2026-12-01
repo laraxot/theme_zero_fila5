@@ -1,1 +1,0 @@
-phpstan-dry-kiss-theme-guidelines.md
