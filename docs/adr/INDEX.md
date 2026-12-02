@@ -2,7 +2,9 @@
 title: "INDEX ADR — Theme Zero"
 type: index
 owner: Zero
-updated: 2026-11-24
+status: superseded
+superseded_by: index.md
+updated: 2026-11-27
 qmd: "Theme Zero ADR INDEX stato decisioni"
 ---
 

@@ -1,24 +1,26 @@
 ---
 title: "INDEX contratti — Theme Zero"
 type: index
-owner: Zero
-updated: 2026-11-24
-qmd: "Theme Zero contract INDEX backlog presentation-contract layout"
+theme: Zero
+status: active
+created: 2026-11-27
+updated: 2026-11-27
+qmd: "theme zero contracts index machine readable"
 ---
 
-# INDEX contratti — Theme Zero
+# Theme Zero behavioral contract index
 
-| Operazione | Contract | Classe | Invarianti | Copertura | Comando |
-|---|---|---|---|---|---|
-| — | Nessun contract (vedi [README](README.md)) | — | — | — | — |
+Inventario machine-readable dei contratti di comportamento del tema **Zero**.
+Il tema non ha Action (`app/` contiene solo `.gitkeep`) e le sue superfici sono viste
+Blade anonime senza classe PHP: non ci sono file `type: contract`. La tabella di
+lavoro e' in [index.md](index.md).
 
-Verifica: il tema non ha cartella `tests/` e `rg -n "group\('ZERO-" laravel/Themes/Zero` non dà risultati (2026-11-24).
+## Contratti
 
-## Backlog contract
+Nessuno (il tema non ha Action ne' classi PHP).
 
-Superfici di presentazione candidate, solo se diventano componenti con classe:
+## Autore
 
-- Layout `resources/views/components/layouts/{app,auth,guest,main}.blade.php` (shell delle pagine; `guest` e `auth` esistono solo in Zero).
-- Pagine di autenticazione `resources/views/pages/auth/{login,register}.blade.php` e widget `resources/views/filament/widgets/auth/login.blade.php`.
-
-Totale Action di dominio: 0. Viste Blade del tema: 26 file `.blade.php`.
+Usa il template [_template.md](_template.md) e il formato descritto in [README.md](README.md).
+Se una vista del tema diventasse un componente con classe (`View\Components\...`),
+scrivere allora un `presentation-contract` con `contract: <FQCN>`.
