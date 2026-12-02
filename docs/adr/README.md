@@ -12,7 +12,7 @@ Un ADR del tema Zero registra una scelta difficile da invertire, sorprendente o 
 
 ## Formato MADR
 
-Frontmatter (`title`, `type: decision`, `status`, `created`, `updated`, `decision-makers`, `module`, `qmd`) e sezioni nell'ordine: `## Contesto`, `## Driver della decisione`, `## Alternative scartate`, `## Decisione`, `## Conseguenze`, `## Conferma`. Nome file in kebab-case senza data né numero.
+Frontmatter (`title`, `type: decision`, `status`, `created`, `updated`, `decision-makers`, `module`, `qmd`) e sezioni nell'ordine: `## Contesto`, `## Driver della decisione`, `## Alternative scartate`, `## Decisione`, `## Conseguenze`, `## Conferma`. Nome file canonico `NNNN-slug.md` in kebab-case senza data; eccezioni: `README.md`, `INDEX.md` (stub superseded), `0000-template.md`, `index.md`.
 
 ## ADR presenti
 

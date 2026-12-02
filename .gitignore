@@ -235,10 +235,13 @@ audit-coverage/
 .php-cs-fixer.dist.php
 *.lock
 
+# screenshot di comparazione visiva (artefatti locali)
+docs/project/visual-comparison/
+docs/visual-comparison/
+
+# --- entries uniti da laraxot/dev (sync merge) ---
 # graphify lanciato su tests/ scrive tests/graphify-out/: output rigenerabile, mai committare
 tests/graphify-out/
-
-# screenshot di comparazione visiva (artefatti locali)
 docs/project/visual-comparison/
 docs/visual-comparison/
 
