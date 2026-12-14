@@ -60,7 +60,7 @@ Filosofia in una riga: **tema = vestito, moduli = corpo, Xot = ossatura**.
 | Componenti | `navigation`, `nav-link`, `responsive-nav-link`, `ui/logo` | `resources/views/components/` |
 | Override Filament | vista del widget di login | `resources/views/filament/widgets/auth/login.blade.php` |
 | Asset | Tailwind 3.4, Alpine 3, Flowbite (`^1.8.1`), Vite 6; build in `public/` | `resources/css/app.css`, `resources/js/app.js`, `vite.config.js` |
-| Mail | `base.html`, `christmas-professional.html` | `resources/mail-layouts/` |
+| Mail | `base.html`, `christmas-professional.html`, `clean.html` (usato dagli inviti in produzione) | `resources/mail-layouts/`, test `tests/Unit/MailLayoutsTest.php` |
 | Lingue | it, en, de (completi), es (parziale) | `lang/` |
 | PHP | nessuno: `app/` contiene solo `.gitkeep` | test `tests/Unit/ThemeBoundariesTest.php` |
 
@@ -69,15 +69,24 @@ File nella radice: [`CHANGELOG.md`](CHANGELOG.md) (cronologia), [`inventory.md`]
 ## Documenti chiave
 
 - Architettura: [`bmad/architecture.md`](bmad/architecture.md), [`wiki/rules/architecture-rules.md`](wiki/rules/architecture-rules.md), [`concepts/xotbase-never-extend-filament.md`](concepts/xotbase-never-extend-filament.md).
+<<<<<<< .merge_file_cG41Cj
 - Viste e UI: [`bmad/layouts.md`](bmad/layouts.md), [`bmad/components.md`](bmad/components.md), [`bmad/customization.md`](bmad/customization.md), [`bmad/mail-layouts.md`](bmad/mail-layouts.md).
+=======
+- Viste e UI: [`bmad/layouts.md`](bmad/layouts.md), [`bmad/components.md`](bmad/components.md), [`bmad/customization.md`](bmad/customization.md); layout delle e-mail: [story 0006](bmad/stories/0006-clean-html-ripristinato-e-protetto-da-un-test.story.md).
+>>>>>>> .merge_file_bfjYtO
 - Grafici: [`bmad/filament-chart-integration.md`](bmad/filament-chart-integration.md), [`wiki/concepts/jpgraph-guide.md`](wiki/concepts/jpgraph-guide.md).
 - Qualita': [`bmad/phpstan.md`](bmad/phpstan.md) (gate **Modules**, non analyse sul solo tema), [`bmad/dry-kiss-best-practices.md`](bmad/dry-kiss-best-practices.md), [`bmad/php-quality-gates-rule.md`](bmad/php-quality-gates-rule.md). Gate unico: solo `laravel/phpstan.neon`, modificabile solo dall'utente — [phpstan-neon-user-only](../../../../docs/wiki/rules/phpstan-neon-user-only.md). Religione **scopo → fix** + Services→Actions in [services-to-actions-global-wave](../../../Modules/Xot/docs/stories/services-to-actions-global-wave.story.md).
 - **Boy scout post-zero (continua):** dopo il gate Modules a zero non c'e' PHP di dominio da tipizzare nel tema (`app/` vuota). Il miglioramento continuo resta su docs/viste/asset (indice = questo README; story [docs-temi-audit-organizzazione](stories/docs-temi-audit-organizzazione.story.md) wave 4+).
 
 ## Story
 
+<<<<<<< .merge_file_cG41Cj
 - In `stories/`: [audit e organizzazione delle docs dei temi, 2026-10-20](stories/docs-temi-audit-organizzazione.story.md), [salute della docs, 2026-10-08](stories/zero-docs-health.story.md), [audit documentazione](stories/docs-theme-zero-audit.story.md), [audit indice](stories/docs-index-audit.story.md), [pulizia marker di conflitto](stories/zero-conflict-markers-cleanup.story.md), [restyling login](stories/auth-login-ui-ux-redesign.story.md).
 - In `bmad/stories/`: [gate PHPStan e swarm](bmad/stories/quality-gates-phpstan-swarm.story.md), [gate PHPStan, run themes-zero](bmad/stories/quality-gates-phpstan-swarm-gate-themes-zero-run.story.md), [dedup e frontmatter](bmad/stories/theme-docs-dedup-frontmatter.story.md), [organizzazione docs](bmad/stories/docs-organization.story.md).
+=======
+- In `stories/`: [audit e organizzazione delle docs dei temi, 2026-10-20](stories/docs-temi-audit-organizzazione.story.md), [salute della docs, 2026-10-08](stories/zero-docs-health.story.md), [audit documentazione](stories/docs-theme-zero-audit.story.md), [audit indice](stories/0001-docs-index-audit.story.md), [pulizia marker di conflitto](stories/zero-conflict-markers-cleanup.story.md), [restyling login](stories/auth-login-ui-ux-redesign.story.md).
+- In `bmad/stories/`: [gate PHPStan e swarm](bmad/stories/0021-quality-gates-phpstan-swarm.story.md), [gate PHPStan, run themes-zero](bmad/stories/quality-gates-phpstan-swarm-gate-themes-zero-run.story.md), [dedup e frontmatter](bmad/stories/theme-docs-dedup-frontmatter.story.md), [organizzazione docs](bmad/stories/docs-organization.story.md).
+>>>>>>> .merge_file_bfjYtO
 
 ## Regole di manutenzione
 
