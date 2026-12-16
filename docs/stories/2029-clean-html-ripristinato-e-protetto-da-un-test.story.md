@@ -6,7 +6,7 @@ module: Themes/Zero
 issues:
   - laraxot/base_quaeris_fila5#315
 related:
-  - ../../README.md
+  - ../README.md
 qmd: "clean.html mail layout tema Zero inviti automatici html_layout_path SpatieEmail getMailHtmlLayoutPath cancellato dev master ripristino MailLayoutsTest"
 ---
 
