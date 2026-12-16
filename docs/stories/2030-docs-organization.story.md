@@ -12,7 +12,7 @@ tags: [docs, theme, zero, bmad, conflicts, index, frontmatter, links, f1]
 qmd: "theme zero docs organization merge conflicts canonical index archives frontmatter qmd link audit filament blueprint f1 analysis unify"
 related:
   - ../theme-overview.md
-  - ../../wiki/comparisons/f1-world-champion-theme-analysis.md
+  - ../wiki/comparisons/f1-world-champion-theme-analysis.md
   - ../../../../One/docs/bmad/stories/docs-organization.story.md
   - ../../../../Three/docs/bmad/stories/docs-organization.story.md
   - ../../../../../Modules/Xot/docs/bmad/stories/phpstan-modules-swarm-20261021.story.md
