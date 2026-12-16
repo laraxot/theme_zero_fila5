@@ -1,7 +1,10 @@
 ---
+document_type: note
+status: active
 title: "Module Schema"
 module: "Zero"
 created: "2026-04-15T08:28:52Z"
+updated: 2026-12-16
 qmd: "schema"
 ---
 

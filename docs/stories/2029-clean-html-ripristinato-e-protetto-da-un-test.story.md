@@ -1,4 +1,6 @@
 ---
+document_type: story
+updated: 2026-12-16
 title: "clean.html ripristinato da master e protetto da un test"
 status: done
 date: 2026-12-10

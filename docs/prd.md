@@ -1,4 +1,6 @@
 ---
+status: active
+updated: 2026-12-16
 title: "PRD: Zero Theme"
 type: note
 qmd: "prd zero theme"
