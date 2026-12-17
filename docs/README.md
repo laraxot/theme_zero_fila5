@@ -1,4 +1,5 @@
 ---
+created: 2026-01-20
 title: "Theme Zero — scopo"
 type: readme
 theme: Zero
@@ -49,7 +50,6 @@ Filosofia in una riga: **tema = vestito, moduli = corpo, Xot = ossatura**.
 | [`bmad/`](bmad/) | guide, architettura, report e pianificazione del tema (la parte piu' grande) | [`bmad/00-index.md`](bmad/00-index.md), [`bmad/README.md`](bmad/README.md), panoramica lunga [`bmad/theme-overview.md`](bmad/theme-overview.md) |
 | [`wiki/`](wiki/) | conoscenza curata per gli agenti: concetti, regole, how-to, memorie, fonti | [`wiki/index.md`](wiki/index.md), [`wiki/README.md`](wiki/readme.md) |
 | [`stories/`](stories/) | story BMAD del tema | [`stories/README.md`](stories/README.md) |
-| [`bmad/stories/`](bmad/stories/) | altre story, nate prima della policy | vedi sotto |
 | [`architecture/`](architecture/) | solo ingresso verso l'architettura (il contenuto sta in `bmad/architecture.md` e `wiki/rules/`) | [`architecture/README.md`](architecture/README.md) |
 | [`concepts/`](concepts/) | vincoli e concetti specifici del tema | [`concepts/README.md`](concepts/README.md) |
 | [`skills/`](skills/) | note sulle skill del tema | [`README.md`](skills/README.md) |
