@@ -37,7 +37,7 @@ La panoramica lunga del tema (27 KB) si chiamava `readme.md` e differiva da ques
 | Git e sync | [conflict-resolution](./conflict-resolution.md), [conflict-resolution-summary](./conflict-resolution-summary.md), [git-collision-audit-bashscripts](./git-collision-audit-bashscripts.md), [multi-org-sync-laraxot-provtv](./multi-org-sync-laraxot-provtv.md), [no-git-lfs](./no-git-lfs.md) |
 | Prodotto e pianificazione | [prd](./prd.md), [product-requirements](./product-requirements.md), [tech-spec](./tech-spec.md), [epics](./epics/zero-epics-and-stories.md) |
 | Governance della docs | [docs-archive-policy](./docs-archive-policy.md), [docs-deduplication](./docs-deduplication.md), [model-docs-governance](./model-docs-governance.md), [naming-conventions](./naming-conventions.md), [theme-documentation-standard](./theme-documentation-standard.md) |
-| Story | [bmad/stories](./stories/) |
+| Story | [stories](../stories/) |
 
 ## Duplicati e canonici
 

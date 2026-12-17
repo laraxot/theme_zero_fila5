@@ -1,4 +1,6 @@
 ---
+created: 2026-11-30
+updated: 2026-12-16
 title: "Overflow history (ceiling 100)"
 type: digest
 status: active
@@ -9,7 +11,7 @@ qmd: "digest ceiling 100 overflow-history"
 
 Overflow force-cap: 7 file oltre target 100.
 
-### `bmad/stories/0001-docs-organization.story.md` — Organizzazione docs — Theme Zero
+### `stories/2030-docs-organization.story.md` — Organizzazione docs — Theme Zero
 
 # Organizzazione docs — Theme Zero
 
@@ -32,7 +34,7 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 Scelta: **implementare**, perché i driver sopra.
 
 
-### `bmad/stories/0002-docs-zen-conventions.story.md` — Docs zen: Zero
+### `stories/0002-docs-zen-conventions.story.md` — Docs zen: Zero
 
 # Docs zen: Zero
 
@@ -55,7 +57,7 @@ Rumore nei docs (alias, copie, template inventati, nomi non conformi) degrada QM
 
 Scelta: **implementare**, perché i driver sopra.
 
-### `bmad/stories/0003-quality-gates-phpstan-swarm-gate-themes-zero-run.story.md` — PHPStan quality gate — Themes/Zero (swarm run)
+### `stories/2031-quality-gates-phpstan-swarm-gate-themes-zero-run.story.md` — PHPStan quality gate — Themes/Zero (swarm run)
 
 # PHPStan quality gate — Themes/Zero (swarm run)
 

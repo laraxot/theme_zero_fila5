@@ -44,7 +44,7 @@ storico e' in [`_archive/index-legacy.md`](./_archive/index-legacy.md).
 - [Filament blueprint](./bmad/filament-blueprint.md)
 - [PHPStan e gate](./bmad/phpstan.md)
 - [Quality gates](./bmad/php-quality-gates-rule.md)
-- [Story BMAD](./bmad/stories/)
+- [Story BMAD](./stories/)
 
 ## Wiki
 

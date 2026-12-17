@@ -45,7 +45,7 @@ Scelta: **implementare**, perché i driver sopra.
 > l'indice canonico, `README.md` l'ingresso umano e `index-pointer.md` un alias;
 > `INDEX.md` è stato assorbito. `laravel/Themes` contiene anche One e Three
 > (skeleton), non solo Zero. Esito e numeri finali:
-> [bmad/stories/docs-organization.story.md](../bmad/stories/docs-organization.story.md).
+> [stories/2030-docs-organization.story.md](../stories/2030-docs-organization.story.md).
 
 Fase BMAD: Analisi, poi Build. Solo documentazione in `laravel/Themes/Zero/docs/`; nessun file PHP, Blade o JS toccato. Lane DOCS-TEMI di uno swarm: gli altri perimetri (moduli, prompt) non sono stati toccati.
 
