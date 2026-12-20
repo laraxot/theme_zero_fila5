@@ -64,7 +64,7 @@
     </header>
 
     <!-- Main Content -->
-    <main id="main-content" class="flex-1">
+    <main id="main-content" tabindex="-1" class="flex-1">
         @if(isset($slot))
             {{ $slot }}
         @else

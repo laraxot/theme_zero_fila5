@@ -15,6 +15,11 @@
     @stack('styles')
 </head>
 <body class="font-sans antialiased">
+    {{-- Skip link (quaeris-tv/base_quaeris_fila5#515, WCAG 2.4.1): primo
+         elemento focalizzabile, come nei layout main/guest/auth. --}}
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded-md z-50">
+        {{ __('pub_theme::layout.skip_link.main_content.label') }}
+    </a>
     <div class="min-h-screen bg-gray-100">
         @include('components.navigation')
 
@@ -28,7 +33,7 @@
         @endif
 
         <!-- Page Content -->
-        <main>
+        <main id="main-content" tabindex="-1">
             {{ $slot ?? '' }}
             @yield('content')
         </main>

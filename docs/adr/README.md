@@ -17,7 +17,7 @@ Frontmatter (`title`, `type: decision`, `status`, `created`, `updated`, `decisio
 ## ADR presenti
 
 - [Le pagine auth rendono i widget del modulo User e caricano il CSS del pannello](0001-auth-pages-render-module-widgets-with-panel-css.md) — `accepted`.
-- [Tema Zero = presentazione guest](0001-presentation-only.md) — `accepted` (2026-11-27): niente dominio ordine nel tema.
+- [Tema Zero = presentazione guest](0004-presentation-only.md) — `accepted` (2026-11-27): niente dominio ordine nel tema.
 - [Zero non contiene classi PHP: modelli, widget e logica stanno nei moduli](0002-theme-as-dress-no-php.md) — `accepted`.
 - [Gli asset del tema si compilano nel tema e si servono per symlink](0003-theme-assets-are-built-in-theme-and-served-by-symlink.md) — `accepted`.
 
