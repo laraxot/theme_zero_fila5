@@ -25,7 +25,7 @@ related:
 Ingresso attivo: [README.md](./README.md). Questo `index.md` e' l'unico indice
 della radice: `index.md` e' stato assorbito qui il 2026-10-21 per evitare la
 collisione di sola maiuscola su filesystem case-insensitive. Il contenuto
-storico e' in [`_archive/index-legacy.md`](./_archive/index-legacy.md).
+storico non sta in una cartella di archivio: si recupera da git.
 
 ## Orientamento
 
