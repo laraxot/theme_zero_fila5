@@ -19,6 +19,9 @@ return [
             'message' => 'Einfache Navigationskomponente erfolgreich geladen',
         ],
     ],
+    'testimonials' => [
+        'rating' => 'Bewertung: :rating von :max',
+    ],
     'system_info' => [
         'operational' => [
             'label' => 'System betriebsbereit',

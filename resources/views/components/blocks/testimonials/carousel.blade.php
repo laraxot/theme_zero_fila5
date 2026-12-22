@@ -12,10 +12,14 @@
                 @foreach($testimonials as $testimonial)
                     <div style="background: #f9fafb; padding: 1.5rem; border-radius: 8px; border: 1px solid #e5e7eb;">
                         @if(isset($testimonial['rating']))
+                            {{-- WCAG 1.1.1 / 1.4.1 (#512): il voto non e' detto solo dal colore delle stelle --}}
                             <div style="margin-bottom: 1rem;">
-                                @for($i = 1; $i <= 5; $i++)
-                                    <span style="color: {{ $i <= $testimonial['rating'] ? '#fbbf24' : '#d1d5db' }}; font-size: 1.2rem;">★</span>
-                                @endfor
+                                <span class="sr-only">{{ __('pub_theme::blocks.testimonials.rating', ['rating' => (int) $testimonial['rating'], 'max' => 5]) }}</span>
+                                <span aria-hidden="true">
+                                    @for($i = 1; $i <= 5; $i++)
+                                        <span style="color: {{ $i <= $testimonial['rating'] ? '#fbbf24' : '#d1d5db' }}; font-size: 1.2rem;">{{ $i <= $testimonial['rating'] ? '★' : '☆' }}</span>
+                                    @endfor
+                                </span>
                             </div>
                         @endif
 

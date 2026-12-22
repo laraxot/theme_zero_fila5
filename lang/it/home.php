@@ -90,5 +90,9 @@ return [
         'submit' => [
             'label' => 'Invia Messaggio',
         ],
+        'errors' => [
+            'title' => 'Correggi i campi seguenti:',
+        ],
+        'required' => '(obbligatorio)',
     ],
 ];

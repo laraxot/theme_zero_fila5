@@ -64,7 +64,7 @@
     </header>
 
     <!-- Main Content -->
-    <main id="main-content" class="flex-1">
+    <main id="main-content" tabindex="-1" class="flex-1">
         @if(isset($slot))
             {{ $slot }}
         @else
@@ -95,19 +95,38 @@
                         <h3 class="text-lg font-semibold mb-4">{{ __('pub_theme::layout.footer.quick_links.title') }}</h3>
                         <ul class="space-y-2 text-sm">
                             <li><a href="{{ route('home') }}" class="text-gray-300 hover:text-white transition-colors">{{ __('pub_theme::layout.nav.home.label') }}</a></li>
-                            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">{{ __('pub_theme::layout.nav.about.label') }}</a></li>
-                            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">{{ __('pub_theme::layout.nav.contact.label') }}</a></li>
+                            {{-- WCAG 2.4.4 / 3.2.6 (#512): niente link a "#", solo rotte esistenti --}}
+                            @if (Route::has('about'))
+                                <li><a href="{{ route('about') }}" class="text-gray-300 hover:text-white transition-colors">{{ __('pub_theme::layout.nav.about.label') }}</a></li>
+                            @endif
+                            @if (Route::has('contact'))
+                                <li><a href="{{ route('contact') }}" class="text-gray-300 hover:text-white transition-colors">{{ __('pub_theme::layout.nav.contact.label') }}</a></li>
+                            @endif
                         </ul>
                     </div>
 
                     <!-- Contact Info -->
-                    <div>
-                        <h3 class="text-lg font-semibold mb-4">{{ __('pub_theme::layout.footer.contact.title') }}</h3>
-                        <div class="text-sm text-gray-300 space-y-2">
-                            <p>{{ __('pub_theme::layout.footer.email.label', ['email' => 'info@example.com']) }}</p>
-                            <p>{{ __('pub_theme::layout.footer.phone.label', ['phone' => '+1 234 567 890']) }}</p>
+                    {{-- WCAG 3.2.6 (#512): l'aiuto e' vero o non c'e'. Contatti solo da
+                         xra.public_contacts, mai inventati; stessa posizione in main e guest. --}}
+                    @php
+                        $publicEmail = config('xra.public_contacts.email');
+                        $publicPhone = config('xra.public_contacts.phone');
+                        $publicEmail = is_string($publicEmail) && filter_var($publicEmail, FILTER_VALIDATE_EMAIL) !== false ? $publicEmail : null;
+                        $publicPhone = is_string($publicPhone) && trim($publicPhone) !== '' ? trim($publicPhone) : null;
+                    @endphp
+                    @if ($publicEmail !== null || $publicPhone !== null)
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">{{ __('pub_theme::layout.footer.contact.title') }}</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                @if ($publicEmail !== null)
+                                    <li>{{ __('pub_theme::layout.footer.email.label', ['email' => '']) }}<a href="mailto:{{ $publicEmail }}" class="underline hover:text-white">{{ $publicEmail }}</a></li>
+                                @endif
+                                @if ($publicPhone !== null)
+                                    <li>{{ __('pub_theme::layout.footer.phone.label', ['phone' => '']) }}<a href="tel:{{ preg_replace('/[^0-9+]/', '', $publicPhone) }}" class="underline hover:text-white">{{ $publicPhone }}</a></li>
+                                @endif
+                            </ul>
                         </div>
-                    </div>
+                    @endif
                 </div>
 
                 <!-- Copyright -->

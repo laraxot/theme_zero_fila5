@@ -68,7 +68,7 @@
                 <span class="hidden text-xs font-semibold uppercase tracking-[0.18em] text-primary-700/70 sm:inline">{{ __('pub_theme::layout.auth.restricted_area.label') }}</span>
             </header>
 
-            <main id="main-content" class="flex flex-1 items-center justify-center px-4 py-10 sm:px-6" data-auth-main>
+            <main id="main-content" tabindex="-1" class="flex flex-1 items-center justify-center px-4 py-10 sm:px-6" data-auth-main>
                 {{ $slot }}
             </main>
 

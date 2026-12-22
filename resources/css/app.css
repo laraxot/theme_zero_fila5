@@ -18,3 +18,23 @@
 }
 
 /* Add any custom styles below */
+
+/* Accessibilita' tastiera (quaeris-tv/base_quaeris_fila5#515, WCAG 2.2
+   2.4.7 Focus Visible / 2.4.13 Focus Appearance): ogni elemento
+   interattivo mostra un anello di focus anche senza classi Tailwind
+   dedicate; le utility focus:ring-* piu' specifiche continuano a vincere.
+   Colore primario 700 del tema: contrasto > 3:1 su fondo chiaro (1.4.11). */
+:focus-visible {
+    outline: 3px solid rgb(var(--color-primary-700));
+    outline-offset: 2px;
+}
+
+/* WCAG 2.3.3 / prefers-reduced-motion: niente animazioni decorative. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
