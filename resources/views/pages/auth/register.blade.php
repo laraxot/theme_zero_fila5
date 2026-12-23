@@ -76,6 +76,10 @@ name('register');
   del test. Non e' quindi il conteggio dei test verdi a dire se questa pagina
   c'e': e' `assertStatus(200)` del primo.
 --}}
+@push('head')
+    <link rel="stylesheet" href="{{ asset('css/filament/filament/app.css') }}">
+@endpush
+
 <x-layouts.main>
     <x-slot name="title">
         {{ __('gdpr::register.title') }} - {{ config('app.name', 'Laravel') }}
@@ -89,8 +93,8 @@ name('register');
         {{ __('gdpr::register.title') }}
     </a>
 
-    <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-md w-full space-y-8">
+    <div class="flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 py-6 px-4 sm:px-6 lg:px-8">
+        <div class="min-w-0 max-w-md w-full space-y-8">
             <div class="text-center">
                 <div class="mx-auto h-12 w-12 bg-indigo-600 rounded-lg flex items-center justify-center mb-4">
                     <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -107,7 +111,7 @@ name('register');
                 </p>
             </div>
 
-            <div id="register-widget" class="bg-white rounded-lg shadow-lg border border-gray-200 p-8">
+            <div id="register-widget" tabindex="-1" class="bg-slate-900 rounded-lg shadow-lg border border-gray-200 p-4 sm:p-8">
                 @livewire(\Modules\Gdpr\Filament\Widgets\Auth\RegisterWidget::class)
             </div>
 
@@ -115,7 +119,7 @@ name('register');
                 <p class="text-sm text-gray-600">
                     {{ __('gdpr::register.already_have_account') }}
                     <a
-                        href="{{ route('login') }}"
+                        href="{{ url('/'.app()->getLocale().'/auth/login') }}"
                         class="font-medium text-blue-600 hover:text-blue-500 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded"
                     >
                         {{ __('pub_theme::auth.actions.login.label') }}

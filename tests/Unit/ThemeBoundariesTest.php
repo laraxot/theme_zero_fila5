@@ -33,3 +33,17 @@ test('auth layout loads the Filament panel CSS for widgets rendered outside a pa
         ->toContain("asset('css/filament/filament/app.css')")
         ->and($login)->toContain('Modules\User\Filament\Widgets\Auth\LoginWidget');
 });
+
+test('localized auth pages preserve guest access and widget focus targets', function (): void {
+    $views = dirname(__DIR__, 2).'/resources/views';
+    foreach (['login', 'register'] as $page) {
+        $markup = file_get_contents($views.'/pages/auth/'.$page.'.blade.php');
+        expect($markup)->toContain("middleware(['guest']);")
+            ->toContain("name('".$page."');")
+            ->toContain('id="'.$page.'-widget" tabindex="-1"');
+    }
+
+    $layout = file_get_contents($views.'/components/layouts/main.blade.php');
+    expect($layout)->toContain("@stack('head')")
+        ->toMatch('/@livewireScripts\s+@filamentScripts/');
+});

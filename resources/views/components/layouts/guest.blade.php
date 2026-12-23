@@ -35,20 +35,16 @@
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
     <!-- Styles -->
     @livewireStyles
     @filamentStyles
+    @stack('head')
     @vite(['resources/css/app.css', 'resources/js/app.js'],'themes/Zero')
-    
+
     <!-- Custom Styles -->
     @stack('styles')
 </head>
-<body class="h-full font-sans antialiased bg-gray-50">
+<body class="min-h-full flex flex-col break-words font-sans antialiased bg-gray-50">
     <!-- Skip to main content for accessibility -->
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded-md z-50">
         {{ __('pub_theme::layout.skip_link.main_content.label') }}
@@ -84,17 +80,14 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <!-- Company Info -->
                     <div>
-                        <h3 class="text-lg font-semibold mb-4">{{ config('app.name', 'Laravel') }}</h3>
-                        <p class="text-gray-300 text-sm">
-                            {{ __('pub_theme::layout.footer.description.description') }}
-                        </p>
+                        <h2 class="text-lg font-semibold mb-4">{{ config('app.name', 'Laravel') }}</h2>
                     </div>
 
                     <!-- Quick Links -->
                     <div>
-                        <h3 class="text-lg font-semibold mb-4">{{ __('pub_theme::layout.footer.quick_links.title') }}</h3>
+                        <h2 class="text-lg font-semibold mb-4">{{ __('pub_theme::layout.footer.quick_links.title') }}</h2>
                         <ul class="space-y-2 text-sm">
-                            <li><a href="{{ route('home') }}" class="text-gray-300 hover:text-white transition-colors">{{ __('pub_theme::layout.nav.home.label') }}</a></li>
+                            <li><a href="{{ url('/'.app()->getLocale()) }}" class="text-gray-300 hover:text-white transition-colors">{{ __('pub_theme::layout.nav.home.label') }}</a></li>
                             {{-- WCAG 2.4.4 / 3.2.6 (#512): niente link a "#", solo rotte esistenti --}}
                             @if (Route::has('about'))
                                 <li><a href="{{ route('about') }}" class="text-gray-300 hover:text-white transition-colors">{{ __('pub_theme::layout.nav.about.label') }}</a></li>
@@ -116,7 +109,7 @@
                     @endphp
                     @if ($publicEmail !== null || $publicPhone !== null)
                         <div>
-                            <h3 class="text-lg font-semibold mb-4">{{ __('pub_theme::layout.footer.contact.title') }}</h3>
+                            <h2 class="text-lg font-semibold mb-4">{{ __('pub_theme::layout.footer.contact.title') }}</h2>
                             <ul class="text-sm text-gray-300 space-y-2">
                                 @if ($publicEmail !== null)
                                     <li>{{ __('pub_theme::layout.footer.email.label', ['email' => '']) }}<a href="mailto:{{ $publicEmail }}" class="underline hover:text-white">{{ $publicEmail }}</a></li>
@@ -138,13 +131,11 @@
     </footer>
 
     <!-- Scripts -->
+    @livewireScripts
     @filamentScripts(withCore: true)
     @stack('scripts')
-    
-    <!-- Alpine.js -->
-    <!-- <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script> -->
-    
+
     <!-- Custom Scripts -->
     @stack('custom-scripts')
 </body>
-</html> 
+</html>

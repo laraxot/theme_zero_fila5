@@ -4,7 +4,7 @@ title: "Theme Zero — scopo"
 type: readme
 theme: Zero
 status: active
-updated: 2026-12-22
+updated: 2026-12-23
 qmd: "theme zero scopo tema pubblico attivo pub_theme adm_theme vestito blade tailwind alpine flowbite vite nessun php folio login widget mail layouts"
 merged_from:
   - bmad/scopo.md
@@ -35,7 +35,29 @@ layout email e testi di interfaccia. Non decide cosa e' una pagina ne' quale dat
 dati e interazioni arrivano dai moduli (in primis il `LoginWidget` del modulo User).
 Filosofia in una riga: **tema = vestito, moduli = corpo, Xot = ossatura**.
 
-Il [manifest](../theme.json) registra Zero come tema pubblico attivo. L’indice raccoglie le guide e le story.
+Il [manifest](../theme.json) registra Zero come tema pubblico attivo. Il tenant deve abilitare la registrazione del tema pubblico perché il CMS risolva il namespace `pub_theme`.
+
+## Pagine pubbliche e accesso
+
+Le pagine Folio sono montate da [Cms](../../../Modules/Cms/app/Providers/FolioVoltServiceProvider.php) con il prefisso della lingua.
+`/{lingua}` e `/{lingua}/home` condividono la [pagina di accesso al servizio](../resources/views/pages/home.blade.php).
+Chi ha già una sessione segue il collegamento all'area riservata attraverso [la rotta di ingresso](../../../routes/web.php).
+La pagina mostra il modulo di contatto solo se l'applicazione fornisce la rotta `contact.store`.
+
+Login e registrazione applicano `guest`. Il [layout principale](../resources/views/components/layouts/main.blade.php)
+rende gli stili inseriti nello stack `head` e carica Livewire prima degli script Filament.
+Livewire inizializza Alpine. La build Vite deve pubblicare manifest e asset sotto `themes/Zero` nella radice web.
+
+### Recupero password
+
+Le due rotte Folio sono definite nel modulo User. `password.request` monta
+[ForgotPasswordWidget](../../../Modules/User/app/Filament/Widgets/Auth/ForgotPasswordWidget.php)
+su `/{lingua}/auth/password/reset`. Il messaggio di invio è uguale per tutti gli indirizzi.
+`password.reset` passa il segmento del link al
+[ResetPasswordWidget](../../../Modules/User/app/Filament/Widgets/Auth/ResetPasswordWidget.php).
+Lo slot `sensitive` del layout omette gli URL canonici e Open Graph e imposta
+`no-referrer` e `noindex` sulla pagina che contiene il token.
+Per le prove usare esclusivamente link sintetici ed evitare di registrare gli URL dei destinatari.
 
 ## Verifiche nel monorepo
 
@@ -53,7 +75,7 @@ cd laravel
 | Parte | Contenuto | Dove |
 |---|---|---|
 | Layout | `layouts.main`, `layouts.guest`, `layouts.auth`, `layouts.app` + `layouts/app.blade.php` | `resources/views/components/layouts/`, `resources/views/layouts/` |
-| Pagine Folio | `index`, `home`, `auth/login` | `resources/views/pages/` |
+| Pagine Folio | `index`, `home`, `auth/login`, `auth/register` | `resources/views/pages/` |
 | Blocchi | hero, cta, features, stats, testimonials, links, navigation, sidebar | `resources/views/components/blocks/` |
 | Componenti | `navigation`, `nav-link`, `responsive-nav-link`, `ui/logo` | `resources/views/components/` |
 | Override Filament | vista del widget di login | `resources/views/filament/widgets/auth/login.blade.php` |

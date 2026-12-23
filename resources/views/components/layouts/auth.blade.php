@@ -78,6 +78,7 @@
         </div>
     </div>
 
+    @livewireScripts
     @filamentScripts(withCore: true)
     @stack('scripts')
 </body>

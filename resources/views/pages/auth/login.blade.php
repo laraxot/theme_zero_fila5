@@ -1,3 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+use function Laravel\Folio\middleware;
+use function Laravel\Folio\name;
+
+middleware(['guest']);
+name('login');
+
+?>
+
 <x-layouts.main>
     <x-slot name="title">
         {{ __('pub_theme::auth.actions.login.label') }} - {{ config('app.name', 'Laravel') }}
@@ -13,8 +25,8 @@
     </a>
 
     <!-- Login Container -->
-    <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-md w-full space-y-8">
+    <div class="flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 py-6 px-4 sm:px-6 lg:px-8">
+        <div class="min-w-0 max-w-md w-full space-y-8">
             <!-- Logo and Header -->
             <div class="text-center">
                 <div class="mx-auto h-12 w-12 bg-indigo-600 rounded-lg flex items-center justify-center mb-4">
@@ -32,8 +44,12 @@
                 </p>
             </div>
 
+            @if (is_string(session('status')))
+                <p role="status" class="rounded-lg bg-green-50 p-4 text-green-900">{{ session('status') }}</p>
+            @endif
+
             <!-- Login Widget Container -->
-            <div id="login-widget" class="bg-white rounded-lg shadow-lg border border-gray-200 p-8">
+            <div id="login-widget" tabindex="-1" class="bg-white rounded-lg shadow-lg border border-gray-200 p-4 sm:p-8">
                 @livewire(\Modules\User\Filament\Widgets\Auth\LoginWidget::class)
             </div>
 
@@ -42,7 +58,7 @@
                 <p class="text-sm text-gray-600">
                     {{ __('pub_theme::auth.login.no_account.message') }}
                     <a
-                        href="{{ route('register') }}"
+                        href="{{ url('/'.app()->getLocale().'/auth/register') }}"
                         class="font-medium text-blue-600 hover:text-blue-500 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded"
                     >
                         {{ __('pub_theme::auth.actions.register_now.label') }}
@@ -50,24 +66,14 @@
                 </p>
             </div>
 
-            <!-- Footer Links -->
-            {{-- WCAG 2.4.4 (#512): le rotte terms/privacy non esistono; un href vuoto ricaricava la pagina --}}
-            <div class="text-center space-y-2">
-                <p class="text-xs text-gray-500">
+            @if (Route::has('terms') && Route::has('privacy'))
+                <p class="text-center text-sm text-gray-700">
                     {{ __('pub_theme::auth.consent.prefix.message') }}
-                    @if (Route::has('terms'))
-                        <a href="{{ route('terms') }}" class="text-blue-600 hover:text-blue-500 underline">{{ __('pub_theme::auth.consent.terms.label') }}</a>
-                    @else
-                        {{ __('pub_theme::auth.consent.terms.label') }}
-                    @endif
+                    <a href="{{ route('terms') }}" class="text-blue-800 underline">{{ __('pub_theme::auth.consent.terms.label') }}</a>
                     {{ __('pub_theme::auth.consent.and.message') }}
-                    @if (Route::has('privacy'))
-                        <a href="{{ route('privacy') }}" class="text-blue-600 hover:text-blue-500 underline">{{ __('pub_theme::auth.consent.privacy.label') }}</a>
-                    @else
-                        {{ __('pub_theme::auth.consent.privacy.label') }}
-                    @endif
+                    <a href="{{ route('privacy') }}" class="text-blue-800 underline">{{ __('pub_theme::auth.consent.privacy.label') }}</a>
                 </p>
-            </div>
+            @endif
         </div>
     </div>
 </x-layouts.main>
