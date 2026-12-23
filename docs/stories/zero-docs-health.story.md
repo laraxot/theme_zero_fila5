@@ -16,8 +16,8 @@ issues: []
 discussions: []
 related:
   - ../bmad/stories/theme-docs-dedup-frontmatter.story.md
-  - ./zero-conflict-markers-cleanup-2026-09-22.story.md
-  - ./docs-theme-zero-audit-2026-09-11.story.md
+  - ./zero-conflict-markers-cleanup.story.md
+  - ./docs-theme-zero-audit.story.md
 ---
 
 # Salute della docs del tema Zero

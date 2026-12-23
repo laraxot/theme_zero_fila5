@@ -58,8 +58,8 @@ File nella radice: [`changelog.md`](changelog.md) (cronologia), [`inventory.md`]
 
 ## Story
 
-- In `stories/`: [salute della docs, 2026-10-08](stories/2026-10-08-zero-docs-health.story.md), [audit documentazione](stories/docs-theme-zero-audit-2026-09-11.story.md), [audit indice](stories/docs-index-audit.story.md), [pulizia marker di conflitto](stories/zero-conflict-markers-cleanup-2026-09-22.story.md), [restyling login](stories/auth-login-ui-ux-redesign-2026-09-17.story.md).
-- In `bmad/stories/`: [gate PHPStan e swarm](bmad/stories/quality-gates-phpstan-swarm-2026-09-23.story.md), [dedup e frontmatter](bmad/stories/theme-docs-dedup-frontmatter.story.md).
+- In `stories/`: [salute della docs, 2026-10-08](stories/zero-docs-health.story.md), [audit documentazione](stories/docs-theme-zero-audit.story.md), [audit indice](stories/docs-index-audit.story.md), [pulizia marker di conflitto](stories/zero-conflict-markers-cleanup.story.md), [restyling login](stories/auth-login-ui-ux-redesign.story.md).
+- In `bmad/stories/`: [gate PHPStan e swarm](bmad/stories/quality-gates-phpstan-swarm.story.md), [dedup e frontmatter](bmad/stories/theme-docs-dedup-frontmatter.story.md).
 
 ## Regole di manutenzione
 

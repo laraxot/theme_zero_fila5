@@ -228,3 +228,7 @@ audit-coverage/
 /.github/skills/
 .github/skills
 /docs/graphify/
+
+# screenshot di comparazione visiva (artefatti locali)
+docs/project/visual-comparison/
+docs/visual-comparison/
