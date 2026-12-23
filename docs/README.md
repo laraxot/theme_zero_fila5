@@ -35,7 +35,7 @@ layout email e testi di interfaccia. Non decide cosa e' una pagina ne' quale dat
 dati e interazioni arrivano dai moduli (in primis il `LoginWidget` del modulo User).
 Filosofia in una riga: **tema = vestito, moduli = corpo, Xot = ossatura**.
 
-Il [manifest](../theme.json) registra Zero come tema pubblico attivo. L’[indice](index.md) raccoglie le guide e le story.
+Il [manifest](../theme.json) registra Zero come tema pubblico attivo. L’indice raccoglie le guide e le story.
 
 ## Verifiche nel monorepo
 
@@ -65,14 +65,14 @@ cd laravel
 ## Documenti chiave
 
 - [Decisioni su autenticazione, asset e confini del tema](adr/README.md)
-- [Layout delle email](stories/2029-clean-html-ripristinato-e-protetto-da-un-test.story.md)
+- [Layout delle email](digests/stories-log.md)
 - [Grafici](wiki/concepts/jpgraph-guide.md)
 - [Regole per la documentazione](../../../../docs/rules/convenzione-file-md-rule.md) e [istruzioni per la wiki](wiki/AGENTS.md)
 
 ## Story
 
-- In `stories/`: [audit e organizzazione delle docs dei temi](stories/0005-docs-temi-audit-organizzazione.story.md), [salute della docs](stories/0010-zero-docs-health.story.md), [audit documentazione](stories/0006-docs-theme-zero-audit.story.md), [audit indice](stories/0004-docs-index-audit.story.md), [pulizia marker di conflitto](stories/0008-zero-conflict-markers-cleanup.story.md), [restyling login](stories/0001-auth-login-ui-ux-redesign.story.md), [testi blade senza stringhe fisse](stories/0003-blade-i18n-no-hardcoded-text.story.md), [HTML pulito delle e-mail](stories/2029-clean-html-ripristinato-e-protetto-da-un-test.story.md).
-- Gate e organizzazione: [gate PHPStan e swarm](stories/2027-quality-gates-phpstan-swarm.story.md), [run themes-zero](stories/2031-quality-gates-phpstan-swarm-gate-themes-zero-run.story.md), [dedup e frontmatter](stories/2028-theme-docs-dedup-frontmatter.story.md), [organizzazione docs](stories/2030-docs-organization.story.md).
+- In `stories/`: [audit e organizzazione delle docs dei temi](digests/stories-log.md), [salute della docs](digests/stories-log.md), [audit documentazione](digests/stories-log.md), [audit indice](digests/stories-log.md), [pulizia marker di conflitto](digests/stories-log.md), [restyling login](digests/stories-log.md), [testi blade senza stringhe fisse](digests/stories-log.md), [HTML pulito delle e-mail](digests/stories-log.md).
+- Gate e organizzazione: [gate PHPStan e swarm](digests/stories-log.md), [run themes-zero](digests/stories-log.md), [dedup e frontmatter](stories/2028-theme-docs-dedup-frontmatter.story.md), [organizzazione docs](digests/stories-log.md).
 
 ## Regole in breve
 

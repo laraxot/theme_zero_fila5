@@ -40,5 +40,5 @@ Do not duplicate installation or runtime setup here. Keep operational details on
 
 ## Related Workflows
 
-- [Root Docs Index](../../../docs/index.md)
+- Root Docs Index
 

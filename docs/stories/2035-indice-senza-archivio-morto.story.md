@@ -5,7 +5,6 @@ status: review
 date: 2026-12-22
 theme: Zero
 related:
-  - ../index.md
   - ../../../../Modules/Xot/docs/stories/4105-gemelli-resolve-tornati-accanto-ai-get.story.md
 qmd: "bmad story theme zero index archivio morto link"
 ---

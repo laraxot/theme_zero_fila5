@@ -31,7 +31,7 @@ qmd search "Zero concepts" --limit 5
 
 - [Root Trigger Map](../../../../../../bashscripts/ai/wiki/rules/00-TRIGGER_MAP.md)
 - [Filament 5 Schema (non Form)](./filament-v5-schema-not-form.md) — correzione vs docs legacy Schema→Form
-- [Wiki index](../index.md)
+- Wiki index
 
 ---
 *Updated: 2026-07-24*

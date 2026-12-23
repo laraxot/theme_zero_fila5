@@ -18,7 +18,7 @@ Se una vista del tema diventasse un componente con classe (`View\Components\...`
 
 ## File presenti
 
-- [INDEX.md](INDEX.md): registro operativo e backlog
+- INDEX.md: registro operativo e backlog
 
 <!-- harness:owner-map:v1 -->
 

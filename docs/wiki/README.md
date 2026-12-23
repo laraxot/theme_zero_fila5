@@ -12,7 +12,7 @@ qmd: "Zero theme wiki navigation"
 
 La wiki è conoscenza curata e stabile; `raw/` è sorgente, `summaries/` è sintesi,
 `memories/` contiene note operative e `rules/` contiene vincoli. L'indice
-principale resta [wiki/index.md](index.md).
+principale resta wiki/index.md.
 
 Nuove pagine: scegliere una sola sottocartella owner e aggiungere il link al suo
 indice; non duplicare una pagina già presente in `bmad/`.

@@ -43,7 +43,7 @@ La panoramica lunga del tema (27 KB) si chiamava `readme.md` e differiva da ques
 
 | Argomento | Canonico | Copia (stato) |
 |---|---|---|
-| Changelog | [../changelog.md](../CHANGELOG.md) | [changelog.md](./changelog.md) superseded |
+| Changelog | [../changelog.md](../CHANGELOG.md) | [changelog.md](../digests/documenti-condensati.md) superseded |
 | Guida JpGraph | [../wiki/concepts/jpgraph-guide.md](../wiki/concepts/jpgraph-guide.md) | [jpgraph-guide.md](./jpgraph-guide.md) superseded |
 | Risorse annidate Filament 5 | [../wiki/concepts/filament-nested-resources.md](../wiki/concepts/filament-nested-resources.md) | [filament-5-nested-resources.md](./filament-5-nested-resources.md) superseded |
 | Audit collisioni Git in bashscripts | [git-collision-audit-bashscripts.md](./git-collision-audit-bashscripts.md) | [git-collisions-bashscripts-audit.md](./git-collisions-bashscripts-audit.md), [git-conflict-resolution-audit.md](./git-conflict-resolution-audit.md) superseded |

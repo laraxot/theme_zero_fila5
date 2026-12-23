@@ -5,7 +5,6 @@ theme: Zero
 updated: 2026-11-25
 qmd: "zero changelog documentazione sintesi argomenti"
 merged_from:
-  - bmad/changelog.md
   - _archive/changelog.md
 ---
 
