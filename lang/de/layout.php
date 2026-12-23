@@ -10,7 +10,7 @@ return [
     ],
     'footer' => [
         'description' => [
-            'description' => 'Hier steht die Beschreibung Ihrer Anwendung.',
+            'description' => 'Im geschützten Bereich finden Sie die für Ihr Profil freigegebenen Befragungen.',
         ],
         'quick_links' => [
             'title' => 'Schnellzugriff',

@@ -10,7 +10,7 @@ return [
     ],
     'footer' => [
         'description' => [
-            'description' => 'Your application description here.',
+            'description' => 'Open your account to view the surveys available to your profile.',
         ],
         'quick_links' => [
             'title' => 'Quick Links',

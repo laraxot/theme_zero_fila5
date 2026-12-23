@@ -10,7 +10,7 @@ return [
     ],
     'footer' => [
         'description' => [
-            'description' => 'Aquí va la descripción de tu aplicación.',
+            'description' => 'Entra en tu área privada para consultar las encuestas disponibles para tu perfil.',
         ],
         'quick_links' => [
             'title' => 'Enlaces rápidos',

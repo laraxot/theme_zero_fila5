@@ -19,6 +19,9 @@ return [
             'message' => 'Simple navigation component loaded successfully',
         ],
     ],
+    'testimonials' => [
+        'rating' => 'Rating: :rating out of :max',
+    ],
     'system_info' => [
         'operational' => [
             'label' => 'System operational',

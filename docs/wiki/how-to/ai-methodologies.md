@@ -23,8 +23,8 @@ This file is a DRY local index for AI workflows in this module or theme.
 
 ## Canonical Sources
 
-- [OpenViking Integration Guide](../../../docs/openviking-integration.md)
-- [AI Methodologies Integration](../../../docs/project/ai-methodologies-integration.md)
+- [OpenViking Integration Guide](../../../../../../docs/openviking-integration.md)
+- [AI Methodologies Integration](../../../../../../bashscripts/ai/wiki/memories/agent-conduct-tooling.md#ai-methodologies-integration)
 
 ## Local Workflow
 
@@ -40,5 +40,5 @@ Do not duplicate installation or runtime setup here. Keep operational details on
 
 ## Related Workflows
 
-- [Root Docs Index](../../../docs/index.md)
+- Root Docs Index
 

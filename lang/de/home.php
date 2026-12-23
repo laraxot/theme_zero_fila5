@@ -90,5 +90,9 @@ return [
         'submit' => [
             'label' => 'Nachricht senden',
         ],
+        'errors' => [
+            'title' => 'Bitte korrigieren Sie die folgenden Felder:',
+        ],
+        'required' => '(Pflichtfeld)',
     ],
 ];

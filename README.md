@@ -1,121 +1,44 @@
-> **Documentazione:** usare l’indice mantenuto in [`docs/README.md`](./docs/README.md); gli elenchi legacy qui sotto sono da riallineare separatamente.
+# Zero — tema frontend Laraxot
 
-# ⚪ Zero
+Tema frontend minimale dell’ecosistema Laraxot: base pulita con Tailwind, Vite, Flowbite e Alpine.js per applicazioni Laravel/Filament, senza partire da zero a ogni progetto.
 
-[![Stars](https://img.shields.io/github/stars/laraxot/theme_zero_fila5?style=plastic&color=yellow)]()
-[![Forks](https://img.shields.io/github/forks/laraxot/theme_zero_fila5?style=plastic&color=green)]()
-[![Issues](https://img.shields.io/github/issues/laraxot/theme_zero_fila5?style=plastic&color=red)]()
-[![License](https://img.shields.io/github/license/laraxot/theme_zero_fila5?style=plastic&color=blue)]()
-[![Last Commit](https://img.shields.io/github/last-commit/laraxot/theme_zero_fila5?style=plastic&color=purple)]()
-[![Release](https://img.shields.io/github/v/release/laraxot/theme_zero_fila5?style=plastic&color=orange&display_name=release)]()
-[![PHP](https://img.shields.io/badge/PHP-8.4+-777BB4?style=for-the-badge)](https://php.net/)
-[![Filament](https://img.shields.io/badge/Filament-5-ffab00?style=for-the-badge)](https://filamentphp.com/)
-[![Laravel](https://img.shields.io/badge/Laravel-13-red?style=for-the-badge)](https://laravel.com/)
-[![Architecture](https://img.shields.io/badge/Architecture-Modular-purple?style=plastic)]()
-]()
+## Perché esiste
 
-> **Tema minimal e framework-agnostic**  
-> Tema minimal con zero dipendenze. Perfetto per progetti fresh start.
+Serve come punto di partenza leggero e coerente per il front-office delle app Laraxot: convenzioni, asset e struttura già pronti, da specializzare nel tema di progetto.
 
-## 🎯 La Visione
+## Cosa fa
 
-Crediamo che il software debba essere **chiaro, modulare e potente**. Ogni tema è stato pensato per rendere l'esperienza utente straordinaria.
+- Struttura tema con `resources/`, `public/`, `lang/`, `app/` e `theme.json`.
+- Build asset con Vite, Tailwind e PostCSS (`vite.config.js`, `tailwind.config.js`, `postcss.config.js`).
+- Integrazione dichiarata in `composer.json`: Flowbite e Alpine.js.
+- Test e configurazione Testbench presenti in root (`tests/`, `testbench.yaml`).
 
-## Perché esiste questo tema?
+## Confini — cosa non fa
 
-**Tema minimal con zero dipendenze. Perfetto per progetti fresh start.**
+- Non contiene logica di dominio: quella vive nei moduli Laraxot.
+- Non è un tema civico/PA specializzato: per Design Comuni/AGID vedere il tema Sixteen.
+- Contenuti, branding e pagine sono responsabilità dell’applicazione ospite.
 
-In un mondo dove l'estetica conta, abbiamo creato un tema che unisce **funzionalità e bellezza**.
+## Stack e requisiti
 
-## 🧘 I Principi Zen
+- PHP/Laravel con Filament 5 (ecosistema Laraxot).
+- Node per la build Vite/Tailwind.
+- `composer.json`: `laraxot/theme_zero`, licenza MIT.
 
-1. **Semplicità è eleganza** - Un design pulito vale più di mille colori.
-2. **Modulare è flessibile** - Ogni componente può essere adattato.
-3. **Accessibilità è rispetto** - Ogni utente merita un'esperienza perfetta.
-4. **Performance è cortesia** - Velocità è rispetto per l'utente.
-5. **Consistenza è fiducia** - Uniformità genera sicurezza.
+## Installazione e uso
 
-## 💎 Le sue Superpoteri
+Usato come tema dentro un’applicazione Laraxot (monorepo o base): si monta come tema del progetto e si compilano gli asset con la catena Vite del progetto ospite. Installazione standalone da verificare: il `composer.json` non dichiara dipendenze `require`.
 
-- **Design Comuni AGID** - Conformità standard PA italiana
-- **Tailwind v4 + DaisyUI + Flowbite** - Framework frontend moderni
-- **Lit v3** - Web Component ad alte prestazioni
-- **Filament v5** - Admin panel integrato
-- **XotBase** - Pattern consolidati
+## Documentazione
 
-## 📖 Documentazione
+Indice in [`docs/README.md`](docs/README.md). Changelog in `CHANGELOG.md`.
 
-| Lingua | Link |
-|--------|------|
-| 🇮🇹 Presentazione | Questo file (`README.md`) |
-| 🇬🇧 Business card | [docs/readme-en.md](./docs/readme-en.md) |
-| 📚 Wiki tecnica | [./docs/wiki/](./docs/) |
+## Sviluppo
 
-## 🔧 Tecnologie chiave
+- Branch di lavoro: `dev`.
+- Prima di modificare: leggere `docs/` se presente e rispettare le convenzioni Laraxot (moduli grandi e chiari, niente duplicati di dominio).
+- Contributi via issue e pull request su GitHub, con descrizione del cambiamento e verifica effettuata.
 
-**Stack principale:** Laravel 13, Tailwind v4, Alpine, Lit v3, Filament 5
+## Licenza
 
-**Keywords:** Minimal, Zero-dependency, Clean
-
-## 🚀 Pronto all'uso
-
-Attiva il tema e il gioco è fatto.
-
----
-
-**Tema** `Zero` · **Laraxot** · PHPStan 10 · Filament 5
-# Zero: il tema che trasforma complessita in vantaggio operativo
-
-Zero theme for Laraxot PTVX: frontend theme with Tailwind, Vite, Flowbite and Alpine.js integration.
-
-## Perche guardarlo adesso
-
-- Riduce attrito operativo con convenzioni Laraxot gia pronte.
-- Porta documentazione, release e changelog nello stesso flusso verificabile.
-- Aiuta team e agenti AI a capire subito scopo, confini e prossime mosse.
-- E pensato per crescere: semantic versioning, auto release e changelog automatico sono gia configurati.
-
-## Cosa promette
-
-Questo tema non e solo codice: e una vetrina operativa. Mostra dove intervenire, cosa leggere, come rilasciare e come mantenere alta la confidenza tecnica.
-
-## Release automation
-
-- Workflow: [Semantic Release](./.github/workflows/semantic-release.yml)
-- Config: [.releaserc.json](./.releaserc.json)
-- Changelog: [changelog.md](./changelog.md)
-
-## Documentazione tecnica
-
-- [Indice docs](./docs/README.md) — mappa knowledge base locale (wiki, audit, regole)
-
-## Documentazione essenziale
-
-- [Second brain locale](./docs/wiki/index.md)
-- [Audit ridondanza](./docs/code-redundancy-audit.md)
-- [Protocollo confidenza](./docs/agent-confidence-protocol.md)
-- [Disciplina agenti](./docs/agent-edit-discipline.md)
-- [00 Index](./docs/00-index.md)
-- [Conflict Resolution Summary](./docs/conflict-resolution-summary.md)
-- [Accessor Delegation Pattern](./docs/accessor-delegation-pattern.md)
-- [Ai Development Guide](./docs/ai-development-guide.md)
-- [Ai Handoff](./docs/ai-handoff.md)
-- [Analisi Completa Tema](./docs/analisi-completa-tema.md)
-
-## Scopo e confini
-
-Zero è il guscio pubblico del portale: il markup di pagina, i token di stile e la
-pipeline che li compila. È l'unico dei tre temi con una build vera (`vite.config.js`,
-`tailwind.config.js`, `postcss.config.js`, `package.json`) ed è quello che gli host di
-produzione selezionano (`pub_theme` e `adm_theme` = `Zero` in
-`config/local/tv/prov/personale2022/xra.php` e `personale2019`). Non contiene PHP:
-`app/` ha solo `.gitkeep`. Due confini rotti misurati il 2026-09-02: gli asset
-compilati finiscono in `Themes/Zero/public/` e nessuno li copia in
-`public_html/themes/Zero`, che infatti non esiste; e le tre pagine sotto
-`resources/views/pages/` non sono montate da alcun `Folio::path`.
-
-Misure e cinque mosse concrete: [`docs/scopo.md`](./docs/scopo.md).
-
-## Filosofia
-
-Scopo prima del codice. DRY prima dell'orgoglio. KISS prima dell'astrazione. La release automatica non sostituisce il giudizio: lo rende tracciabile.
+MIT (dichiarata in `composer.json` e file `LICENSE`).

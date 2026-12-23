@@ -21,8 +21,8 @@ export default defineConfig({
         manifest: 'manifest.json',
         rollupOptions: {
             input: [
-                path.resolve(__dirname, 'resources/css/app.css'),
-                path.resolve(__dirname, 'resources/js/app.js'),
+                path.resolve(import.meta.dirname, 'resources/css/app.css'),
+                path.resolve(import.meta.dirname, 'resources/js/app.js'),
             ],
         },
     },

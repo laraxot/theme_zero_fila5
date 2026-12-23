@@ -19,6 +19,9 @@ return [
             'message' => 'Componente di navigazione semplice caricato correttamente',
         ],
     ],
+    'testimonials' => [
+        'rating' => 'Valutazione: :rating su :max',
+    ],
     'system_info' => [
         'operational' => [
             'label' => 'Sistema Operativo',

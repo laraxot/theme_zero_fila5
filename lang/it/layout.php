@@ -10,7 +10,7 @@ return [
     ],
     'footer' => [
         'description' => [
-            'description' => 'La descrizione della tua applicazione va qui.',
+            'description' => 'Accedi alla tua area riservata per consultare le rilevazioni disponibili per il tuo profilo.',
         ],
         'quick_links' => [
             'title' => 'Link rapidi',
