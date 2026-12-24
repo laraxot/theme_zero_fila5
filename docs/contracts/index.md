@@ -4,7 +4,7 @@ type: index
 theme: Zero
 status: active
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-24
 qmd: "theme zero contracts index"
 ---
 

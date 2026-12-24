@@ -89,7 +89,8 @@ export default {
                 },
             },
             fontFamily: {
-                sans: ['Figtree', 'sans-serif'],
+                // Font di sistema: Figtree non e' mai stato caricato e un font remoto invierebbe l'IP a terzi.
+                sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
             },
         },
     },

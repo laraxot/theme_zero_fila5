@@ -159,7 +159,7 @@ mio). 1 blocco di sync non risolvibile da questo fork (oggetto mancante verso
 
 ### Contesto
 
-Il repo mono e' in un rebase interattivo: `pick 10b6336ff6 .` (lo snapshot locale dopo il pull dei sottomoduli) su `566e95b136 .` (upstream, 2026-11-01). In Zero erano in conflitto 3 percorsi. Diversamente dai moduli, qui il lato upstream era pulito, mentre il lato in arrivo, cioe' l'HEAD del tema (`b41dae5b`, 2026-11-01), aveva marker `.merge_file_*` committati. Il quadro generale del rebase e' in [resolve-conflict-markers-xot.story.md](../../../../Modules/Xot/docs/stories/resolve-conflict-markers-xot.story.md).
+Il repo mono e' in un rebase interattivo: `pick 10b6336ff6 .` (lo snapshot locale dopo il pull dei sottomoduli) su `566e95b136 .` (upstream, 2026-11-01). In Zero erano in conflitto 3 percorsi. Diversamente dai moduli, qui il lato upstream era pulito, mentre il lato in arrivo, cioe' l'HEAD del tema (`b41dae5b`, 2026-11-01), aveva marker `.merge_file_*` committati. Il quadro generale del rebase e' in [resolve-conflict-markers-xot.story.md](../../../../Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md#resolve-conflict-markers-xot-story-e59b49e3a0).
 
 ### Decisioni per file
 

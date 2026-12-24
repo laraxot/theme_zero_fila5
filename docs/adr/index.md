@@ -3,7 +3,7 @@ title: "Indice degli ADR — Theme Zero"
 type: index
 theme: Zero
 status: active
-updated: 2026-11-27
+updated: 2026-12-24
 qmd: "Theme Zero ADR index decisioni asset auth tema"
 ---
 

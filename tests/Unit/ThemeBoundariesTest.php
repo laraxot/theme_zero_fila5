@@ -59,3 +59,11 @@ test('localized auth pages preserve route names and widget focus targets', funct
     expect($layout)->toContain("@stack('head')")
         ->toMatch('/@livewireScripts\s+@filamentScripts/');
 });
+
+test('the home registration link uses the public registration policy for guests', function (): void {
+    $home = file_get_contents(dirname(__DIR__, 2).'/resources/views/pages/home.blade.php');
+    $gate = '@if (auth()->guest() && app(\\Modules\\User\\Actions\\Auth\\IsPublicRegistrationEnabledAction::class)->execute())';
+
+    expect(substr_count($home, '/auth/register'))->toBe(1)
+        ->and($home)->toMatch('~'.preg_quote($gate, '~').'\s*<a[\s\S]*?/auth/register[\s\S]*?@endif~');
+});

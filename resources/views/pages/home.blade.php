@@ -1,19 +1,21 @@
 <x-layouts.main>
     <x-slot name="title">{{ __('pub_theme::layout.nav.home.label') }} · {{ config('app.name') }}</x-slot>
+    <x-slot name="description">{{ __('pub_theme::layout.footer.description.description') }}</x-slot>
+    <x-slot name="canonical">{{ url('/'.app()->getLocale()) }}</x-slot>
 
     <section class="mx-auto max-w-3xl px-4 py-12 sm:py-20">
         <h1 class="text-3xl font-bold text-gray-900 sm:text-5xl">{{ config('app.name') }}</h1>
         <p class="mt-4 text-lg text-gray-700">{{ __('pub_theme::layout.footer.description.description') }}</p>
         <div class="mt-8 flex flex-wrap items-center gap-4">
-            <a class="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
+            <a class="inline-flex min-h-[44px] items-center rounded-lg bg-primary-700 px-5 py-3 font-semibold text-white hover:bg-primary-800"
                 href="{{ auth()->check() ? url('/'.app()->getLocale().'/dashboard') : url('/'.app()->getLocale().'/auth/login') }}">
                 {{ auth()->check() ? __('pub_theme::layout.auth.restricted_area.label') : __('pub_theme::auth.actions.login.label') }}
             </a>
-            @guest
-                <a class="py-3 font-semibold text-blue-800 underline" href="{{ url('/'.app()->getLocale().'/auth/register') }}">
+            @if (auth()->guest() && app(\Modules\User\Actions\Auth\IsPublicRegistrationEnabledAction::class)->execute())
+                <a class="inline-flex min-h-[44px] items-center font-semibold text-primary-800 underline underline-offset-4" href="{{ url('/'.app()->getLocale().'/auth/register') }}">
                     {{ __('pub_theme::auth.actions.register_now.label') }}
                 </a>
-            @endguest
+            @endif
         </div>
     </section>
 

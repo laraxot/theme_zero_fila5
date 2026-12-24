@@ -24,7 +24,7 @@ related:
 
 - [Scopo, verifiche e regole di manutenzione](./README.md)
 - [Architettura](./architecture/README.md) e [decisioni del tema](./adr/README.md)
-- [Contratti](./contracts/INDEX.md)
+- [Contratti](./contracts/index.md)
 - [Pianificazione BMAD](./bmad/README.md) e [story](./stories/README.md)
 - [Changelog](./CHANGELOG.md)
 

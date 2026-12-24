@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     'actions' => [
+        'logout' => [
+            'label' => 'Esci',
+        ],
         'login' => [
             'label' => 'Accedi',
         ],

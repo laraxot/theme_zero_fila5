@@ -21,7 +21,7 @@ Frontmatter (`title`, `type: decision`, `status`, `created`, `updated`, `decisio
 - [Zero non contiene classi PHP: modelli, widget e logica stanno nei moduli](0002-theme-as-dress-no-php.md) — `accepted`.
 - [Gli asset del tema si compilano nel tema e si servono per symlink](0003-theme-assets-are-built-in-theme-and-served-by-symlink.md) — `accepted`.
 
-Elenco con stato: index.md (INDEX.md è uno stub `superseded`).
+Elenco con stato: [index.md](index.md).
 
 <!-- harness:owner-map:v1 -->
 

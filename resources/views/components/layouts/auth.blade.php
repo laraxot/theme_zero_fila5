@@ -20,14 +20,13 @@
 
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
     <!-- Styles -->
     @livewireStyles
-    @filamentStyles
+    {{-- Solo i pacchetti Filament e il banner cookie: i CSS e JS registrati dai pannelli admin (Chart da solo pesa 780 KB) qui non servono (#1296). --}}
+    @php
+        $filamentPackages = ['filament/filament', 'filament/support', 'filament/actions', 'filament/forms', 'filament/schemas', 'filament/tables', 'filament/notifications', 'gdpr'];
+    @endphp
+    @filamentStyles($filamentPackages)
     @vite(['resources/css/app.css', 'resources/js/app.js'], 'themes/Zero')
 
     {{--
@@ -79,7 +78,7 @@
     </div>
 
     @livewireScripts
-    @filamentScripts(withCore: true)
+    @filamentScripts($filamentPackages, withCore: true)
     @stack('scripts')
 </body>
 </html>

@@ -40,9 +40,17 @@
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 
+    {{-- Il banner cookie si sposta in cima o in basso da uno script a fine pagina: senza attendere la fine del
+         documento il primo disegno mostra il contenuto e poi lo fa scendere (CLS 0,23 a 320 px). --}}
+    <link rel="expect" href="#document-end" blocking="render">
+
     <!-- Styles -->
     @livewireStyles
-    @filamentStyles
+    {{-- Solo i pacchetti Filament e il banner cookie: i CSS e JS registrati dai pannelli admin (Chart da solo pesa 780 KB) qui non servono (#1296). --}}
+    @php
+        $filamentPackages = ['filament/filament', 'filament/support', 'filament/actions', 'filament/forms', 'filament/schemas', 'filament/tables', 'filament/notifications', 'gdpr'];
+    @endphp
+    @filamentStyles($filamentPackages)
     @stack('head')
     @vite(['resources/css/app.css', 'resources/js/app.js'],'themes/Zero')
 
@@ -51,7 +59,7 @@
 </head>
 <body class="min-h-full flex flex-col break-words font-sans antialiased bg-gray-50">
     <!-- Skip to main content for accessibility -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded-md z-50">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary-700 text-white px-4 py-2 rounded-md z-50">
         {{ __('pub_theme::layout.skip_link.main_content.label') }}
     </a>
 
@@ -77,35 +85,30 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-8 mt-auto">
+    <footer class="site-footer mt-auto bg-gray-800 py-8 text-white">
         @if(isset($footer))
             {{ $footer }}
         @else
-            <div class="container mx-auto px-4">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Company Info -->
-                    <div>
-                        <h2 class="text-lg font-semibold mb-4">{{ config('app.name', 'Laravel') }}</h2>
-                    </div>
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+                    <p class="text-lg font-semibold">{{ config('app.name', 'Laravel') }}</p>
 
-                    <!-- Quick Links -->
-                    <div>
-                        <h2 class="text-lg font-semibold mb-4">{{ __('pub_theme::layout.footer.quick_links.title') }}</h2>
-                        <ul class="space-y-2 text-sm">
-                            <li><a href="{{ url('/'.app()->getLocale()) }}" class="text-gray-300 hover:text-white transition-colors">{{ __('pub_theme::layout.nav.home.label') }}</a></li>
+                    <nav aria-label="{{ __('pub_theme::layout.footer.quick_links.title') }}">
+                        <ul class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+                            <li><a href="{{ url('/'.app()->getLocale()) }}" class="inline-flex min-h-[44px] items-center text-gray-200 underline-offset-4 hover:text-white hover:underline">{{ __('pub_theme::layout.nav.home.label') }}</a></li>
                             {{-- WCAG 2.4.4 / 3.2.6 (#512): niente link a "#", solo rotte esistenti --}}
-                            @if (Route::has('about'))
-                                <li><a href="{{ route('about') }}" class="text-gray-300 hover:text-white transition-colors">{{ __('pub_theme::layout.nav.about.label') }}</a></li>
-                            @endif
-                            @if (Route::has('contact'))
-                                <li><a href="{{ route('contact') }}" class="text-gray-300 hover:text-white transition-colors">{{ __('pub_theme::layout.nav.contact.label') }}</a></li>
-                            @endif
+                            @foreach (['about', 'contact'] as $page)
+                                @if (Route::has($page))
+                                    <li><a href="{{ route($page) }}" class="inline-flex min-h-[44px] items-center text-gray-200 underline-offset-4 hover:text-white hover:underline">{{ __('pub_theme::layout.nav.'.$page.'.label') }}</a></li>
+                                @endif
+                            @endforeach
+                            {{-- Aggancio dello script del banner (Gdpr cookie-consent): riapre le preferenze. --}}
+                            <li><a href="{{ url('/'.app()->getLocale().'/cookie-policy') }}" data-cookie-preferences class="inline-flex min-h-[44px] items-center text-gray-200 underline-offset-4 hover:text-white hover:underline">{{ __('cookie-consent::texts.reopen_label') }}</a></li>
                         </ul>
-                    </div>
+                    </nav>
 
-                    <!-- Contact Info -->
                     {{-- WCAG 3.2.6 (#512): l'aiuto e' vero o non c'e'. Contatti solo da
-                         xra.public_contacts, mai inventati; stessa posizione in main e guest. --}}
+                         xra.public_contacts, mai inventati; stessa posizione in ogni pagina. --}}
                     @php
                         $publicEmail = config('xra.public_contacts.email');
                         $publicPhone = config('xra.public_contacts.phone');
@@ -114,8 +117,8 @@
                     @endphp
                     @if ($publicEmail !== null || $publicPhone !== null)
                         <div>
-                            <h2 class="text-lg font-semibold mb-4">{{ __('pub_theme::layout.footer.contact.title') }}</h2>
-                            <ul class="text-sm text-gray-300 space-y-2">
+                            <h2 class="text-base font-semibold">{{ __('pub_theme::layout.footer.contact.title') }}</h2>
+                            <ul class="mt-2 space-y-2 text-sm text-gray-200">
                                 @if ($publicEmail !== null)
                                     <li>{{ __('pub_theme::layout.footer.email.label', ['email' => '']) }}<a href="mailto:{{ $publicEmail }}" class="underline hover:text-white">{{ $publicEmail }}</a></li>
                                 @endif
@@ -127,20 +130,18 @@
                     @endif
                 </div>
 
-                <!-- Copyright -->
-                <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-300">
-                    <p>&copy; {{ date('Y') }} {{ config('app.name', 'Laravel') }}. {{ __('pub_theme::layout.footer.rights.label') }}</p>
-                </div>
+                <p class="mt-6 border-t border-gray-600 pt-6 text-sm text-gray-200">&copy; {{ date('Y') }} {{ config('app.name', 'Laravel') }}. {{ __('pub_theme::layout.footer.rights.label') }}</p>
             </div>
         @endif
     </footer>
 
     <!-- Scripts -->
     @livewireScripts
-    @filamentScripts(withCore: true)
+    @filamentScripts($filamentPackages, withCore: true)
     @stack('scripts')
 
     <!-- Custom Scripts -->
     @stack('custom-scripts')
+    <span id="document-end" hidden></span>
 </body>
 </html>
