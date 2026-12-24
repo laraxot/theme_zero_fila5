@@ -91,7 +91,7 @@ _Fonte: `bmad/00-index.md`_
 
 1. [scopo.md](./scopo.md) — perche' Zero esiste in questo repo (IT, misurato)
 2. [purpose.md](./purpose.md) — bridge EN verso `scopo.md`
-3. [../wiki/concepts/theme-zero-operating-focus.md](../wiki/concepts/theme-zero-operating-focus.md) — focus agenti
+3. [../wiki/concepts/theme-zero-operating-focus.md](../concepts/theme-zero-operating-focus.md) — focus agenti
 4. [../concepts/xotbase-never-extend-filament.md](../concepts/xotbase-never-extend-filament.md) — confini Filament/Xot
 
 ## Navigazione rapida

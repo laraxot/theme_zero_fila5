@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Modules\User\Http\Middleware\EnsureRegistrationEnabled;
+
 use function Laravel\Folio\middleware;
 use function Laravel\Folio\name;
 
@@ -11,7 +13,7 @@ use function Laravel\Folio\name;
 // reindirizzamento; e niente `name('register')`, quindi `route('register')`
 // altrove non avrebbe piu' avuto un indirizzo. Folio preferisce il tema, e con
 // la precedenza si prendono anche gli obblighi.
-middleware(['guest']);
+middleware([EnsureRegistrationEnabled::class, 'guest']);
 name('register');
 
 ?>

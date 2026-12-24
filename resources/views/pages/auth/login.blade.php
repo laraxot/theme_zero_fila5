@@ -5,6 +5,7 @@ declare(strict_types=1);
 use function Laravel\Folio\middleware;
 use function Laravel\Folio\name;
 
+// The theme replaces the module's Folio page, including its route metadata.
 middleware(['guest']);
 name('login');
 
@@ -53,18 +54,20 @@ name('login');
                 @livewire(\Modules\User\Filament\Widgets\Auth\LoginWidget::class)
             </div>
 
-            <!-- Registration Link -->
-            <div class="text-center">
-                <p class="text-sm text-gray-600">
-                    {{ __('pub_theme::auth.login.no_account.message') }}
-                    <a
-                        href="{{ url('/'.app()->getLocale().'/auth/register') }}"
-                        class="font-medium text-blue-600 hover:text-blue-500 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded"
-                    >
-                        {{ __('pub_theme::auth.actions.register_now.label') }}
-                    </a>
-                </p>
-            </div>
+            @if (app(\Modules\User\Actions\Auth\IsPublicRegistrationEnabledAction::class)->execute())
+                <!-- Registration Link -->
+                <div class="text-center">
+                    <p class="text-sm text-gray-600">
+                        {{ __('pub_theme::auth.login.no_account.message') }}
+                        <a
+                            href="{{ url('/'.app()->getLocale().'/auth/register') }}"
+                            class="font-medium text-blue-600 hover:text-blue-500 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded"
+                        >
+                            {{ __('pub_theme::auth.actions.register_now.label') }}
+                        </a>
+                    </p>
+                </div>
+            @endif
 
             @if (Route::has('terms') && Route::has('privacy'))
                 <p class="text-center text-sm text-gray-700">

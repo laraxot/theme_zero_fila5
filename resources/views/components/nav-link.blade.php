@@ -1,11 +1,12 @@
-@props(['active'])
+@props(['active' => false])
 
 @php
-$classes = ($active ?? false)
-            ? 'inline-flex items-center px-1 pt-1 border-b-2 border-indigo-400 text-sm font-medium leading-5 text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus:border-indigo-700 transition duration-150 ease-in-out'
-            : 'inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium leading-5 text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out';
+$baseClasses = 'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md px-3 py-2 text-sm font-medium leading-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700';
+$stateClasses = $active
+    ? 'bg-primary-50 text-primary-800 underline decoration-2 underline-offset-4'
+    : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900';
 @endphp
 
-<a {{ $attributes->merge(['class' => $classes]) }}>
+<a @if ($active) aria-current="page" @endif {{ $attributes->except('aria-current')->merge(['class' => $baseClasses.' '.$stateClasses]) }}>
     {{ $slot }}
 </a>

@@ -34,12 +34,24 @@ test('auth layout loads the Filament panel CSS for widgets rendered outside a pa
         ->and($login)->toContain('Modules\User\Filament\Widgets\Auth\LoginWidget');
 });
 
-test('localized auth pages preserve guest access and widget focus targets', function (): void {
+test('auth pages preserve their guest middleware and Folio route names', function (string $page, string $middleware): void {
+    $view = file_get_contents(dirname(__DIR__, 2).'/resources/views/pages/auth/'.$page.'.blade.php');
+
+    expect($view)->toStartWith('<?php');
+
+    $header = explode('?>', $view, 2)[0];
+
+    expect($header)->toContain("\n".$middleware, "\nname('{$page}');");
+})->with([
+    ['login', "middleware(['guest']);"],
+    ['register', "middleware([EnsureRegistrationEnabled::class, 'guest']);"],
+]);
+
+test('localized auth pages preserve route names and widget focus targets', function (): void {
     $views = dirname(__DIR__, 2).'/resources/views';
     foreach (['login', 'register'] as $page) {
         $markup = file_get_contents($views.'/pages/auth/'.$page.'.blade.php');
-        expect($markup)->toContain("middleware(['guest']);")
-            ->toContain("name('".$page."');")
+        expect($markup)->toContain("name('".$page."');")
             ->toContain('id="'.$page.'-widget" tabindex="-1"');
     }
 

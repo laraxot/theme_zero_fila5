@@ -80,5 +80,5 @@ Introdurre funzionalita avanzate mantenendo coerenza visiva e controllo delle di
 - [`Roadmap tema Zero`](../../bmad/roadmap.md)
 - [`theme-customization.md`](../how-to/theme-customization.md)
 - [`performance-optimization.md`](../rules/performance-optimization.md)
-- [`theme-documentation.md`](../../bmad/theme-documentation.md)
+- [`theme-documentation.md`](../topics/theme-documentation.md)
 - [`themes-system-complete-guide.md`](../../bmad/themes-system-complete-guide.md)
